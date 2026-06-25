@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Link Intelligence Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="mark">W</span>
+          <div>
+            <h1>Web Link Intelligence</h1>
+            <p>Structure mining, rankings, and crawl insight.</p>
+          </div>
+        </div>
+
+        <form id="analyzeForm" class="controls">
+          <label>
+            Seed URLs
+            <textarea id="seeds" rows="5" spellcheck="false">https://example.com</textarea>
+          </label>
+
+          <div class="grid-2">
+            <label>
+              Max pages
+              <input id="maxPages" type="number" min="1" max="150" value="30">
+            </label>
+            <label>
+              Max depth
+              <input id="maxDepth" type="number" min="0" max="4" value="2">
+            </label>
+          </div>
+
+          <label>
+            Keywords
+            <input id="keywords" type="text" placeholder="blog, docs, pricing">
+          </label>
+
+          <label class="toggle">
+            <input id="sameDomain" type="checkbox" checked>
+            <span>Stay on seed domains</span>
+          </label>
+
+          <button class="primary" type="submit">
+            <span>Analyze Links</span>
+          </button>
+        </form>
+
+        <div class="exports">
+          <a id="jsonExport" aria-disabled="true">JSON</a>
+          <a id="csvExport" aria-disabled="true">CSV</a>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Live report</p>
+            <h2 id="reportTitle">Ready to crawl</h2>
+          </div>
+          <div id="status" class="status">Idle</div>
+        </div>
+
+        <section class="metrics" id="metrics">
+          <div><span>Pages</span><strong>0</strong></div>
+          <div><span>Nodes</span><strong>0</strong></div>
+          <div><span>Edges</span><strong>0</strong></div>
+          <div><span>Time</span><strong>0s</strong></div>
+        </section>
+
+        <section id="warnings" class="warnings" hidden></section>
+
+        <section class="split">
+          <div class="panel graph-panel">
+            <div class="panel-head">
+              <h3>Link Graph</h3>
+              <select id="rankMode">
+                <option value="pagerank">PageRank</option>
+                <option value="authority">Authority</option>
+                <option value="hub">Hub</option>
+              </select>
+            </div>
+            <svg id="graph" role="img" aria-label="Interactive link graph"></svg>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Top Pages</h3>
+              <input id="tableFilter" type="search" placeholder="Filter rows">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>URL</th>
+                    <th>PR</th>
+                    <th>Auth</th>
+                    <th>Hub</th>
+                    <th>Links</th>
+                  </tr>
+                </thead>
+                <tbody id="results"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel bottom-panel">
+          <div class="panel-head">
+            <h3>Weak Or Isolated Pages</h3>
+            <span id="weakCount">0 found</span>
+          </div>
+          <div id="weakPages" class="weak-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
